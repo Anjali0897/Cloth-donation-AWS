@@ -1,0 +1,9 @@
+# Max 1 replica: logins are stored inside the pod. Raise only after moving sessions out.
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata: {name: cloth-app}
+spec:
+  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: cloth-app}
+  minReplicas: 1
+  maxReplicas: 1
+  metrics: [{type: Resource, resource: {name: cpu, target: {type: Utilization, averageUtilization: 70}}}]

@@ -1,0 +1,4 @@
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata: {name: cloth-app}
+spec: {maxUnavailable: 1, selector: {matchLabels: {app: cloth-app}}}

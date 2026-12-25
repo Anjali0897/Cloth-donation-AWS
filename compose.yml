@@ -1,0 +1,10 @@
+services:
+  app:
+    build: .
+    ports: ["8080:80"]
+    environment: {DB_HOST: db, DB_NAME: clothbank, DB_USER: app, DB_PASSWORD: local-only, ADMIN_PASSWORD: local-admin}
+    depends_on: {db: {condition: service_healthy}}
+  db:
+    build: ./database
+    environment: {MYSQL_DATABASE: clothbank, MYSQL_USER: app, MYSQL_PASSWORD: local-only, MYSQL_ROOT_PASSWORD: local-root}
+    healthcheck: {test: ["CMD","mysqladmin","ping","-h","127.0.0.1","-papp"], interval: 5s, retries: 20}
